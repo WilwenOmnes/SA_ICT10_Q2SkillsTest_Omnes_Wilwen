@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>School Club Information</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      padding: 20px;
+    }
+    .container {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    .info-box {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background-color: #fafafa;
+      transition: transform 0.3s;
+    }
+    .info-box:hover {
+      transform: scale(1.03);
+    }
+    select, button {
+      padding: 5px 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>School Club Information</h1>
+
+  <label for="club">Select a club:</label>
+<select id="club">
+  <option value="robotics">Robotics Club</option>
+  <option value="science">Science Club</option>
+  <option value="art">Art Club</option>
+  <option value="sports">Sports Club</option>
+</select>
+
+
+  <button id="show-btn">Show Club Information</button>
+
+  <div class="info-box">
+    <p>Select a club and click "Show Club Information" to see details here.</p>
+  </div>
+</div>
+
+<script>
+const button = document.getElementById("show-btn");
+const select = document.getElementById("club");
+const infoBox = document.querySelector(".info-box");
+
+button.addEventListener("click", () => {
+  const club = select.value;
+  fetch(`/get_club?name=${club}`)
+    .then(res => {
+      if (!res.ok) throw new Error("Club not found");
+      return res.text();
+    })
+    .then(data => infoBox.innerHTML = data)
+    .catch(err => infoBox.innerHTML = `<p style="color:red;">${err.message}</p>`);
+});
+</script>
+
+</body>
+</html>
